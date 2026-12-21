@@ -64,14 +64,12 @@ def stage_macos_image(app, output, version):
     shutil.copytree(app, output / "FlowTorrent.app", symlinks=True)
     (output / "Applications").symlink_to("/Applications", target_is_directory=True)
     (output / "READ_ME_FIRST.txt").write_text(
-        "FlowTorrent {} — local test build\n\n"
-        "Drag FlowTorrent.app to Applications (or your personal Applications folder).\n"
-        "Quit the previous version before replacing it. Replacing the application keeps\n"
-        "your session and downloaded files. Removing the app keeps those files too.\n\n"
-        "This test build is ad-hoc signed, not Developer ID signed or notarized.\n"
-        "It is not the public 1.0 release. Do not change macOS security settings.\n"
-        "The full release checklist, including real sleep/wake and overnight tests,\n"
-        "must pass before distribution. Licenses are inside the application's Resources.\n".format(version),
+        "FlowTorrent {} (test build)\n\n"
+        "Quit FlowTorrent before updating. Drag FlowTorrent.app to Applications.\n"
+        "Back up your session before upgrading from a previous version.\n\n"
+        "This test build uses an ad-hoc signature. It has no Apple Developer ID\n"
+        "signature or notarization. macOS may block it. Keep system protections enabled.\n"
+        "Device testing is still in progress. Licenses are in the app's Resources folder.\n".format(version),
         encoding="utf-8",
     )
 

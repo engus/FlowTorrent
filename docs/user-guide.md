@@ -2,11 +2,11 @@
 
 # User guide
 
-This guide describes the current 0.1.0 development interface. Test builds are unsigned on Windows and ad-hoc signed on Mac. The supported source targets are Windows 10 22H2 / 11 x64 and macOS 14+ on Apple Silicon / Intel; remaining platform acceptance is tracked in the [release checklist](validation/release-checklist.md).
+This guide describes the 1.0.0 pre-release. Test builds are unsigned on Windows and ad-hoc signed on Mac. The supported source targets are Windows 10 22H2 / 11 x64 and macOS 14+ on Apple Silicon / Intel; remaining platform acceptance is tracked in the [release checklist](validation/release-checklist.md).
 
 ## Install or launch a test build
 
-On Windows, use the supplied per-user installer. On Mac, choose the build for your processor, open its DMG, then drag FlowTorrent.app to Applications. A DMG contains the app; opening the DMG alone does not install it. For source builds, see the [project README](../README.md) and [test packaging guide](test-packages.md). No public 1.0 download is announced here.
+On Windows, use the supplied per-user installer. On Mac, choose the build for your processor, open its DMG, then drag FlowTorrent.app to Applications. A DMG contains the app; opening the DMG alone does not install it. For source builds, see the [project README](../README.md) and [test packaging guide](test-packages.md).
 
 ## Add and download
 

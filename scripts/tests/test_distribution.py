@@ -140,6 +140,19 @@ class DistributionTests(unittest.TestCase):
         self.assertTrue((self.app / "Contents/MacOS/flowtorrent").exists())
         self.assertIn("test build", (image / "READ_ME_FIRST.txt").read_text().lower())
 
+    def test_disk_image_explains_signing_for_the_packaged_version(self):
+        info = self.app / "Contents/Info.plist"
+        data = plistlib.loads(info.read_bytes())
+        data.update(CFBundleShortVersionString="1.0.0", CFBundleVersion="1.0.0")
+        info.write_bytes(plistlib.dumps(data))
+        image = self.root / "image"
+        distribution.stage_macos_image(self.app, image, "1.0.0")
+        notice = (image / "READ_ME_FIRST.txt").read_text(encoding="utf-8")
+        self.assertIn("FlowTorrent 1.0.0", notice)
+        self.assertIn("ad-hoc", notice.lower())
+        self.assertIn("notariz", notice.lower())
+        self.assertNotIn("not the public 1.0 release", notice)
+
     def test_staging_rejects_wrong_version_before_creating_image(self):
         image = self.root / "image"
         with self.assertRaises(ValueError):

@@ -2,7 +2,7 @@
 
 # FlowTorrent documentation
 
-The current app is a shared Rust/Slint Windows and macOS client, package version 0.1.0 in development. Product descriptions below follow the approved current UI; dated reports retain their original scope and evidence.
+The current app is a shared Rust/Slint Windows and macOS client, pre-release version 1.0.0. Product descriptions below follow the approved current UI; dated reports retain their original scope and evidence.
 
 ## Using FlowTorrent
 

@@ -129,14 +129,19 @@ def main():
         shutil.copy2(ROOT / "LICENSE", payload / "LICENSE")
         shutil.copy2(iscc.parent / "license.txt", payload / "INNO_SETUP_LICENSE.txt")
         shutil.copytree(args.notices, payload / "ThirdParty", symlinks=True)
-        (payload / "LOCAL_BUILD.txt").write_text("FlowTorrent {} local test build. Unsigned; not the public 1.0 release.\n\nQuit the previous version before updating. Installation and removal preserve\nyour session and downloads. File registration adds an Open With candidate;\nyou choose the default app in Windows. Release/device checks remain pending.\n".format(version), encoding="utf-8")
+        (payload / "LOCAL_BUILD.txt").write_text(
+            "FlowTorrent {} (unsigned test build)\n\n"
+            "Quit FlowTorrent and back up your session before updating.\n"
+            "The installer adds FlowTorrent to Open With. You choose the default app in Windows.\n"
+            "Device testing is still in progress. Keep Windows protections enabled.\n".format(version),
+            encoding="utf-8",
+        )
         (payload / "LOCAL_BUILD.ru.txt").write_text(
-            "FlowTorrent {} — локальная тестовая сборка без цифровой подписи.\n"
-            "Это не публичный выпуск 1.0.\n\n"
-            "Перед обновлением завершите предыдущую версию приложения. Установка\n"
-            "и удаление сохраняют сеанс и загруженные файлы. FlowTorrent добавляется\n"
-            "в список «Открыть с помощью»; приложение по умолчанию вы выбираете\n"
-            "в Windows. Проверки выпуска и проверки на устройствах ещё не завершены.\n".format(version),
+            "FlowTorrent {} (тестовая сборка без цифровой подписи)\n\n"
+            "Перед обновлением закройте FlowTorrent и сохраните резервную копию сеанса.\n"
+            "Установщик добавит FlowTorrent в список «Открыть с помощью». Вы можете\n"
+            "выбрать приложение по умолчанию в Windows. Проверки на устройствах\n"
+            "ещё идут. Оставьте защиту Windows включённой.\n".format(version),
             encoding="utf-8-sig",
         )
         subprocess.run([str(iscc), "/DAppVersion=" + version, "/DPayloadDir=" + str(payload), "/DArtifactDir=" + str(output), str(ROOT / "apps/desktop/packaging/windows/flowtorrent.iss")], check=True)

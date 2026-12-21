@@ -20,7 +20,7 @@ Upload percentage measures the current engine session; it is not a lifetime shar
 
 ## Status and installation
 
-The current package version is **0.1.0, a development test build**. There is no public 1.0 release. Source support targets Windows 10 22H2 / Windows 11 x64 and macOS 14 or later on Apple Silicon and Intel. This target list is not a claim that every physical acceptance check has passed.
+**[FlowTorrent 1.0.0 pre-release](https://github.com/engus/FlowTorrent/releases/tag/v1.0.0-rc.1)** is for testing. Under Assets, choose the Windows x64 setup EXE or the macOS DMG for Apple Silicon (`aarch64`) or Intel (`x86_64`). Verify the download against `SHA256SUMS.txt` and back up your session before upgrading. Source support targets Windows 10 22H2 / Windows 11 x64 and macOS 14 or later on Apple Silicon and Intel. This target list is not a claim that every physical acceptance check has passed.
 
 Windows test packages use a **per-user Inno Setup installer**. On Mac, open the architecture-matching DMG and drag **FlowTorrent.app** to **Applications**; the DMG is a distribution container. Local Mac builds can also create the `.app` directly. Windows test builds are unsigned; Mac test builds use ad-hoc signing, without Developer ID or notarization. Public signing credentials have not been provided.
 

@@ -1,9 +1,15 @@
 # Changelog
 
-## Unreleased — Slint 1.0 preparation
+## 1.0.0 (pre-release, v1.0.0-rc.1)
 
-No public 1.0 release has been published. Local test artifacts retain Cargo's
-development version, 0.1.0.
+Test builds for Windows and macOS. Windows installers are unsigned. Mac disk
+images contain an ad-hoc signed app without notarization. Back up your session
+before upgrading. Physical device and cross-version testing remain incomplete.
+
+- Select files and set file and torrent download priorities.
+- Update serde_json to 1.0.157 and url to 2.5.9 for security fixes.
+- Limit temporary maintenance exceptions for chrono and pin-utils to the
+  reviewed dependency versions, sources and direct consumers.
 
 - Shared Rust/Slint client for Windows x64 and Mac ARM64/Intel.
 - Cargo workspace with the desktop package in `apps/desktop`, shared assets and tooling,

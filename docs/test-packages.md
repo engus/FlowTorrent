@@ -1,7 +1,7 @@
 # Slint 1.0 test packages
 
 This continues release-plan task 10 using the existing Rust/Slint application.
-Packages remain **0.1.0 local test builds** until the release checklist passes.
+The **1.0.0 pre-release** retains the `local-test` label. Physical acceptance and trusted signing remain open.
 No release, tag, installer upload or default-application change is automatic.
 AppKit experiments are outside this branch.
 
