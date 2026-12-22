@@ -103,12 +103,16 @@ impl UiController {
         {
             use slint::winit_030::{EventResult, WinitWindowAccessor};
             let weak = component.as_weak();
-            component.window().on_winit_window_event(move |_, event| {
-                if let Some(app) = weak.upgrade() {
-                    native_theme_event(&app, event);
-                }
-                EventResult::Propagate
-            });
+            let mut restore = super::repaint::Restore::default();
+            component
+                .window()
+                .on_winit_window_event(move |window, event| {
+                    restore.event(window, event);
+                    if let Some(app) = weak.upgrade() {
+                        native_theme_event(&app, event);
+                    }
+                    EventResult::Propagate
+                });
         }
         let rows = Rc::new(slint::VecModel::default());
         let files = Rc::new(slint::VecModel::default());
@@ -375,6 +379,7 @@ impl UiController {
                                 }
                                 let _ = app.show();
                                 app.invoke_synchronize();
+                                super::repaint::refresh(app.window());
                                 crate::platform::focus(app.window());
                                 app.invoke_add_window_changed();
                                 app.invoke_focus_add_window();
@@ -969,6 +974,7 @@ impl UiState {
         match event {
             AppEvent::PreviewReady(_) => {
                 let _ = app.window().show();
+                super::repaint::refresh(app.window());
                 crate::platform::focus(app.window());
                 let _ = self.commands.try_send(AppCommand::SetVisible(true));
             }
@@ -988,6 +994,7 @@ impl UiState {
                     app.set_scroll_y(-(index as f32) * app.get_torrent_row_height());
                 }
                 let _ = app.window().show();
+                super::repaint::refresh(app.window());
                 crate::platform::focus(app.window());
                 let _ = self.commands.try_send(AppCommand::SetVisible(true));
             }

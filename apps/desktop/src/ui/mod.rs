@@ -9,6 +9,7 @@ pub mod components {
 mod about;
 mod add_window;
 mod controller;
+mod repaint;
 pub use controller::UiController;
 
 pub mod view_state;

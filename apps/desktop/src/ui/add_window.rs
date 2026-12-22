@@ -196,7 +196,9 @@ fn connect(view: &AddWindow, parent: &MainWindow, active: Rc<Cell<bool>>, waitin
     use slint::winit_030::{EventResult, WinitWindowAccessor};
     let ready_parent = parent.as_weak();
     let token = active.clone();
-    view.window().on_winit_window_event(move |_, _| {
+    let mut restore = super::repaint::Restore::default();
+    view.window().on_winit_window_event(move |window, event| {
+        restore.event(window, event);
         if token.get()
             && waiting.get()
             && let Some(parent) = ready_parent.upgrade()

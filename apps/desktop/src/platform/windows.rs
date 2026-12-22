@@ -13,3 +13,25 @@ pub fn initialize() -> crate::error::AppResult<()> {
     }
     Ok(())
 }
+
+pub(crate) fn has_update_region(window: &slint::Window) -> bool {
+    use slint::winit_030::{
+        WinitWindowAccessor,
+        winit::raw_window_handle::{HasWindowHandle, RawWindowHandle},
+    };
+    use windows_sys::Win32::{Foundation::HWND, Graphics::Gdi::GetUpdateRect};
+
+    window
+        .with_winit_window(|native| {
+            let Ok(handle) = native.window_handle() else {
+                return false;
+            };
+            let RawWindowHandle::Win32(raw) = handle.as_raw() else {
+                return false;
+            };
+            // SAFETY: Winit owns the live HWND for this callback. A null rect queries
+            // damage without validating the region or erasing the background.
+            unsafe { GetUpdateRect(raw.hwnd.get() as HWND, std::ptr::null_mut(), 0) != 0 }
+        })
+        .unwrap_or(false)
+}
