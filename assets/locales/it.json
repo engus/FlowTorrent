@@ -187,5 +187,7 @@
   "download_file": "Scarica file",
   "download_prefix": "Scarica: ",
   "no_files_selected": "Nessun file selezionato",
-  "final_location": "Posizione finale"
+  "final_location": "Posizione finale",
+  "prevent_sleep": "Evita la sospensione durante il download",
+  "prevent_sleep_hint": "Lo schermo può spegnersi. La sospensione è consentita in pausa o in seeding."
 }

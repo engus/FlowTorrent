@@ -116,6 +116,7 @@ pub struct UiPreferences {
     pub language: LanguagePreference,
     pub launch_at_login: bool,
     pub show_tray_icon: bool,
+    pub prevent_sleep: bool,
     pub layout: UiLayout,
 }
 
@@ -126,6 +127,7 @@ impl Default for UiPreferences {
             language: LanguagePreference::default(),
             launch_at_login: false,
             show_tray_icon: true,
+            prevent_sleep: true,
             layout: UiLayout::default(),
         }
     }

@@ -121,6 +121,7 @@ fn run() -> anyhow::Result<()> {
     let handle = receiver.recv()??;
     let commands = handle.commands.clone();
     let mut observer = handle.snapshots.clone();
+    runtime.spawn(flowtorrent::platform::power::monitor(observer.clone()));
     let result = (|| -> anyhow::Result<()> {
         let _entered = runtime.enter();
         let ui = UiController::new(handle)?;

@@ -1862,6 +1862,7 @@ fn sync_settings_fields(app: &MainWindow, state: &mut UiState, settings: &Settin
     app.set_settings_folder(display_path(&settings.download_dir).into());
     app.set_settings_notify(settings.notify_on_complete);
     app.set_settings_tray(settings.ui.show_tray_icon);
+    app.set_settings_prevent_sleep(settings.ui.prevent_sleep);
     app.set_unlimited_download(settings.limits.download_bps.is_none());
     app.set_unlimited_upload(settings.limits.upload_bps.is_none());
     app.set_download_rate(rate_text(settings.limits.download_bps, state.locale).into());
@@ -2029,6 +2030,7 @@ fn save_settings(app: &MainWindow, state: &Rc<RefCell<UiState>>) {
                 )?,
                 launch_at_login: app.get_settings_login(),
                 show_tray_icon: app.get_settings_tray(),
+                prevent_sleep: app.get_settings_prevent_sleep(),
                 layout: state
                     .borrow()
                     .snapshot
@@ -3042,6 +3044,8 @@ mod magnet_focus_tests {
         assert!(state.borrow().pending.is_none());
         open_settings(&app, &state);
         assert!(app.get_settings_tray());
+        assert!(app.get_settings_prevent_sleep());
+        app.set_settings_prevent_sleep(false);
         app.set_settings_tray(false);
         app.invoke_preferences_changed();
         let submitted = std::iter::from_fn(|| requests.try_recv().ok())
@@ -3051,6 +3055,7 @@ mod magnet_focus_tests {
             })
             .unwrap();
         assert!(!submitted.ui.show_tray_icon);
+        assert!(!submitted.ui.prevent_sleep);
         assert!(
             state
                 .borrow()
@@ -3070,11 +3075,13 @@ mod magnet_focus_tests {
                 success: false,
             },
         );
+        assert!(app.get_settings_prevent_sleep());
         assert!(
             app.get_settings_tray(),
             "failed save did not restore tray toggle"
         );
         assert_eq!(app.get_settings_focus_ticket(), ticket + 1);
+        app.set_settings_prevent_sleep(false);
         app.set_settings_tray(false);
         app.invoke_preferences_changed();
         let submitted = std::iter::from_fn(|| requests.try_recv().ok())
@@ -3094,6 +3101,7 @@ mod magnet_focus_tests {
             },
         );
         assert!(!app.get_settings_tray());
+        assert!(!app.get_settings_prevent_sleep());
         app.set_settings_notify(!app.get_settings_notify());
         app.invoke_preferences_changed();
         let submitted = std::iter::from_fn(|| requests.try_recv().ok())
@@ -3102,6 +3110,7 @@ mod magnet_focus_tests {
                 _ => None,
             })
             .unwrap();
+        assert!(!submitted.ui.prevent_sleep);
         assert!(
             !submitted.ui.show_tray_icon,
             "unrelated preference enabled the tray"

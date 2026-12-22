@@ -187,5 +187,7 @@
   "download_file": "파일 다운로드",
   "download_prefix": "다운로드: ",
   "no_files_selected": "선택한 파일이 없습니다",
-  "final_location": "최종 저장 위치"
+  "final_location": "최종 저장 위치",
+  "prevent_sleep": "다운로드 중 절전 모드 방지",
+  "prevent_sleep_hint": "화면은 꺼질 수 있습니다. 일시 정지 또는 배포 중에는 절전 모드가 허용됩니다."
 }

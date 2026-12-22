@@ -268,3 +268,21 @@ fn interrupted_write_keeps_complete_previous_or_next_json() -> anyhow::Result<()
     }
     Ok(())
 }
+
+#[test]
+fn sleep_setting_defaults_on_for_old_profiles_and_persists_opt_out() -> anyhow::Result<()> {
+    let root = tempfile::tempdir()?;
+    let path = root.path().join("settings.json");
+    let store = SettingsStore::new(path.clone(), root.path().into());
+    let mut settings = Settings::defaults(root.path().into());
+    store.save(&settings)?;
+    let mut old: serde_json::Value = serde_json::from_slice(&std::fs::read(&path)?)?;
+    old["ui"].as_object_mut().unwrap().remove("prevent_sleep");
+    std::fs::write(&path, serde_json::to_vec(&old)?)?;
+    settings = store.load()?;
+    assert!(settings.ui.prevent_sleep);
+    settings.ui.prevent_sleep = false;
+    store.save(&settings)?;
+    assert!(!store.load()?.ui.prevent_sleep);
+    Ok(())
+}

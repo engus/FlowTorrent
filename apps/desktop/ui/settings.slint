@@ -8,6 +8,7 @@ export component SettingsPane inherits Rectangle {
     in property <bool> ru;
     in property <bool> macos;
     in-out property <bool> show-tray;
+    in-out property <bool> prevent-sleep;
     in property <[string]> languages;
     in-out property <string> folder; in-out property <bool> notify;
     in-out property <string> download-rate; in-out property <string> upload-rate;
@@ -31,6 +32,7 @@ export component SettingsPane inherits Rectangle {
         if root.last-control==6 {upload-box.focus-control();}
         if root.last-control==7 {about-button.focus();}
         if root.last-control==8 {tray-box.focus();}
+        if root.last-control==9 {sleep-box.focus();}
     }
     changed focus-ticket=>{if !root.busy {root.focus-last();}}
     background:Theme.background;
@@ -65,6 +67,11 @@ export component SettingsPane inherits Rectangle {
                     checked <=> root.show-tray;enabled:!root.busy;toggled=>{root.last-control=8;root.preferences-changed();}
                 }
                 login-box:=SettingSwitch {text:Translations.text("Запускать при входе в систему","Launch at login");checked <=> root.login;enabled:!root.busy;toggled=>{root.last-control=2;root.preferences-changed();}}
+                sleep-box:=SettingSwitch {
+                    text:Translations.text("Не давать компьютеру засыпать при скачивании","Prevent sleep while downloading");
+                    hint:Translations.text("Экран может гаснуть. На паузе и при раздаче компьютер может уснуть.","The screen can turn off. Sleep is allowed while paused or seeding.");
+                    checked <=> root.prevent-sleep;enabled:!root.busy;toggled=>{root.last-control=9;root.preferences-changed();}
+                }
                 notify-box:=SettingSwitch {text:Translations.text("Уведомлять о завершении загрузки","Notify when a download completes");checked <=> root.notify;enabled:!root.busy;toggled=>{root.last-control=3;root.preferences-changed();}}
                 Label {text:Translations.text("Папка новых загрузок","Folder for new downloads");font-size:13px;}
                 HorizontalBox {vertical-stretch:0;

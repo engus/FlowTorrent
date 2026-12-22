@@ -754,5 +754,13 @@
   "final_location": {
     "en": "Final location",
     "ru": "Расположение результата"
+  },
+  "prevent_sleep": {
+    "ru": "Не давать компьютеру засыпать при скачивании",
+    "en": "Prevent sleep while downloading"
+  },
+  "prevent_sleep_hint": {
+    "ru": "Экран может гаснуть. На паузе и при раздаче компьютер может уснуть.",
+    "en": "The screen can turn off. Sleep is allowed while paused or seeding."
   }
 }

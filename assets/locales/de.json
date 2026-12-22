@@ -187,5 +187,7 @@
   "download_file": "Datei herunterladen",
   "download_prefix": "Herunterladen: ",
   "no_files_selected": "Keine Dateien ausgewählt",
-  "final_location": "Zielort"
+  "final_location": "Zielort",
+  "prevent_sleep": "Ruhezustand beim Herunterladen verhindern",
+  "prevent_sleep_hint": "Der Bildschirm kann sich ausschalten. Bei Pause und beim Seeden ist der Ruhezustand erlaubt."
 }

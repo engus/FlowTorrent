@@ -187,5 +187,7 @@
   "download_file": "Baixar arquivo",
   "download_prefix": "Baixar: ",
   "no_files_selected": "Nenhum arquivo selecionado",
-  "final_location": "Localização final"
+  "final_location": "Localização final",
+  "prevent_sleep": "Evitar a suspensão durante o download",
+  "prevent_sleep_hint": "A tela pode apagar. Em pausa ou durante o envio, o computador pode entrar em suspensão."
 }

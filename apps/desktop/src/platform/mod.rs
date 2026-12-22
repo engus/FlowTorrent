@@ -6,6 +6,7 @@ pub mod macos;
 mod macos_tray;
 pub mod modal;
 pub mod notifications;
+pub mod power;
 pub mod state;
 pub mod trash;
 pub const APP_ID: &str = "com.engus.flowtorrent";

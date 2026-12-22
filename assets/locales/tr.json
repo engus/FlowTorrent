@@ -187,5 +187,7 @@
   "download_file": "Dosyayı indir",
   "download_prefix": "İndir: ",
   "no_files_selected": "Dosya seçilmedi",
-  "final_location": "Son konum"
+  "final_location": "Son konum",
+  "prevent_sleep": "İndirme sırasında uyku modunu engelle",
+  "prevent_sleep_hint": "Ekran kapanabilir. Duraklatıldığında veya paylaşım sırasında bilgisayar uyuyabilir."
 }
